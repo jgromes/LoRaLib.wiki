@@ -1,0 +1,15 @@
+All functions in the library return these constants as codes as a feedback to the higher system.
+
+* `ERR_NONE` Function executed successfully.
+* `ERR_CHIP_NOT_FOUND` The SX127x chip was not found. This could be due to a fault in the wiring, incorrect `nss` pin selection or incorrect chip selection in `LoRa::LoRa()` constructor.
+
+* `ERR_PACKET_TOO_LONG` Packet that the user is trying to transmit is longer than 256 bytes (including source and destination addresses).
+
+* `ERR_RX_TIMEOUT` Timeout occured while receiver was waiting for valid LoRa transmission.
+* `ERR_CRC_MISMATCH` The received packet was corrupted during transfer and was discarte (calculated and expected CRCs do not match).
+
+* `ERR_INVALID_BANDWIDTH` The supplied bandwidth is not supported by the selected chip, or is invalid.
+* `ERR_INVALID_SPREADING_FACTOR` The supplied spreading factor is not supported by the selected chip, or is invalid.
+* `ERR_INVALID_CODING_RATE` The supplied coding rate is not supported by the selected chip, or is invalid.
+
+* `ERR_INVALID_BIT_RANGE` Bit range provided to `Module::getRegValue()` or `Module::setRegValue()` is invalid.
