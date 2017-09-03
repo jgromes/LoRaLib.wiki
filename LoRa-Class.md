@@ -1,4 +1,4 @@
-The `LoRa` class is the highest-level API of the library. It can only use the built-in `Packet` class to transmit and receive data.
+The `LoRa` class is the highest-level API of the library. It can only use the built-in `Packet` class to transmit and receive data. See [Error Codes](https://github.com/jgromes/LoRaLib/wiki/Error-Codes) for details on the values the functions return.
 
 * Public member variables:
   * `float LoRa::dataRate` Data rate of the latest received packet in bits per second.
