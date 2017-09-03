@@ -1,7 +1,6 @@
 # Overview
 [Home](https://github.com/jgromes/LoRaLib/wiki)  
-[Basics](https://github.com/jgromes/LoRaLib/wiki/Basics)  
-[Link Design](https://github.com/jgromes/LoRaLib/wiki/Link-Design)  
+[LoRa modem settings](https://github.com/jgromes/LoRaLib/wiki/LoRa-modem-settings)  
 [License](https://github.com/jgromes/LoRaLib/wiki/License)  
 
 # API Reference
