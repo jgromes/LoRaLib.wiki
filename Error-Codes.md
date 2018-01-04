@@ -6,7 +6,7 @@ All functions in the library return these constants as codes as a feedback to th
 * `ERR_PACKET_TOO_LONG` Packet that the user is trying to transmit is longer than 256 bytes (including source and destination addresses).
 
 * `ERR_RX_TIMEOUT` Timeout occured while receiver was waiting for valid LoRa transmission.
-* `ERR_CRC_MISMATCH` The received packet was corrupted during transfer and was discarte (calculated and expected CRCs do not match).
+* `ERR_CRC_MISMATCH` The received packet was corrupted during transfer and was discarted (calculated and expected CRCs do not match).
 
 * `ERR_INVALID_BANDWIDTH` The supplied bandwidth is not supported by the selected chip, or is invalid.
 * `ERR_INVALID_SPREADING_FACTOR` The supplied spreading factor is not supported by the selected chip, or is invalid.
