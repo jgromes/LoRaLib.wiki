@@ -2,6 +2,7 @@ All functions in the library return these constants as codes as a feedback to th
 
 * `ERR_NONE` Function executed successfully.
 * `ERR_CHIP_NOT_FOUND` The SX127x chip was not found. This could be due to a fault in the wiring, incorrect `nss` pin selection or incorrect chip selection in `LoRa::LoRa()` constructor.
+* `ERR_EEPROM_NOT_INITIALIZED` Only on ESP32. The EEPROM failed to initialize during library startup.
 
 * `ERR_PACKET_TOO_LONG` Packet that the user is trying to transmit is longer than 256 bytes (including source and destination addresses).
 
