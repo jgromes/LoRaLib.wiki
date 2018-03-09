@@ -5,6 +5,7 @@ All functions in the library return these constants as codes as a feedback to th
 * `ERR_EEPROM_NOT_INITIALIZED` Only on ESP32. The EEPROM failed to initialize during library startup.
 
 * `ERR_PACKET_TOO_LONG` Packet that the user is trying to transmit is longer than 256 bytes (including source and destination addresses).
+* `ERR_TX_TIMEOUT` Timeout occured while transmitting packet. This should not happen, if you see this error, check your wiring.
 
 * `ERR_RX_TIMEOUT` Timeout occured while receiver was waiting for valid LoRa transmission.
 * `ERR_CRC_MISMATCH` The received packet was corrupted during transfer and was discarted (calculated and expected CRCs do not match).
