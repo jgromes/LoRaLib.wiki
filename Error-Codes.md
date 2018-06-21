@@ -1,4 +1,4 @@
-All functions in the library return these constants as codes as a feedback to the higher system.
+All functions in the library return these constants as a feedback to the higher-level system.
 
 * `ERR_NONE`  
 Function executed successfully.
