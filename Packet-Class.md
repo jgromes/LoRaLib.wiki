@@ -38,3 +38,16 @@ The `Packet` class is used to store the received and/or transmitted data.
 
   * `void Packet::setDestinationStr(const char dest[24])` Function to set the destination address in the form of address string.
     * `const char dest[24]` The address string.
+
+  * `void Packet::copyInto(Packet& pack)` Function to copy contents of this packet into a different one. Both addresses and data will be copied.
+    * `Packet& pack` The empty packet which will be filled with address and data of the original one.
+
+  * `void Packet::setPacketData(char charArray[240])` Function to change data of a packet.
+    * `char charArray[240]` Data to be set in the form of C-string.
+
+  * `void Packet::setPacketData(String str)` Function to change data of a packet.
+    * `String str` Data to be set in the form of Arduino String.
+
+  * `void Packet::setPacketData(float f, uint8_t decimals)` Function to change data of a packet.
+    * `float f` Data to be set in the form of floating-point number.
+    * `uint8_t decimals` Number of decimal points (default: 3).
