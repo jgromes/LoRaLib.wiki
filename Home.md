@@ -14,7 +14,7 @@ This library enables easy long range communaction with various LoRa modules. It 
 * ESP8266 NodeMCU
 
 **Work in progress warning!**  
-This library is still early in developement. New core features might be added and the ones that are implemented might be changed at any moment! Watch this repo for progress updates. To get notifications about every commit, use the following link to set up an RSS feed reader: https://github.com/jgromes/LoRaLib/commits/master.atom.
+This library is still early in developement. New core features might be added and the ones that are implemented might be changed at any moment! Watch this repository for progress updates.
 
 **This is not the shield you are looking for!**  
 If you're looking for the shield to use with this library, it has its own repository: [https://github.com/jgromes/LoRenz](https://github.com/jgromes/LoRenz)
