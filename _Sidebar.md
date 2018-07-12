@@ -7,5 +7,4 @@
 
 # API Reference
 [LoRa Class](https://github.com/jgromes/LoRaLib/wiki/LoRa-Class)  
-[Packet Class](https://github.com/jgromes/LoRaLib/wiki/Packet-Class)  
 [Error Codes](https://github.com/jgromes/LoRaLib/wiki/Error-Codes)  
