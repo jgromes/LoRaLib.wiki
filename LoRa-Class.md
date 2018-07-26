@@ -1,5 +1,5 @@
 As of LoRaLib v2.0.0, the `LoRa` class only exists as an alias for the class `Module` in the standard constructor. The following two constructors are therefore equally valid.
-```
+```c++
 SX1278 lora = new LoRa;
 SX1278 lora = new Module;
 ```
