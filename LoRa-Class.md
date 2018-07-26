@@ -28,7 +28,7 @@ See [Error Codes](https://github.com/jgromes/LoRaLib/wiki/Error-Codes) for detai
 
 ***
 
-  * `uint8_t begin(float freq, float bw, uint8_t sf, uint8_t cr, uint8_t syncWord, int8_t power)` The initialization method.
+  * `int16_t begin(float freq, float bw, uint8_t sf, uint8_t cr, uint8_t syncWord, int8_t power)` The initialization method.
     * `float freq` Frequency of the carrier wave in MHz. See [Lora modem settings](https://github.com/jgromes/LoRaLib/wiki/LoRa-modem-settings) for details. Default value is 434.0 MHz.
     * `float bw` Bandwidth of the LoRa link in kHz. See [Lora modem settings](https://github.com/jgromes/LoRaLib/wiki/LoRa-modem-settings) for details. Default value is 125.0, other possible values are 500.0, 250.0, 62.5, 41.7`, 31.25, 20.8, 15.6, 10.4 and 7.8. Note that different chips support different bandwidths, see [Supported LoRa modules](https://github.com/jgromes/LoRaLib/wiki/Supported-LoRa-modules) for details.
     * `uint8_t sf` Spreading factor of the LoRa link. See [Lora modem settings](https://github.com/jgromes/LoRaLib/wiki/LoRa-modem-settings) for details. Default value is 9, other possible values are 12, 11, 10, 8, 7 and 6. Note that different chips support different spreading factors, see [Supported LoRa modules](https://github.com/jgromes/LoRaLib/wiki/Supported-LoRa-modules) for details.
@@ -38,66 +38,84 @@ See [Error Codes](https://github.com/jgromes/LoRaLib/wiki/Error-Codes) for detai
 
 ***
 
-  * `uint8_t transmit(uint8_t* data, size_t len)` Method to transmit single packet.
+  * `int16_t transmit(uint8_t* data, size_t len)` Method to transmit single packet.
     * `uint8_t* data` Data to be transmitted, in the form of byte array up to 256 bytes long.
     * `size_t len` Length of the byte array (i.e. number of bytes to transmit).
 
 
-  * `uint8_t transmit(const char* str)` Overload for string-only transmission.
+  * `int16_t transmit(const char* str)` Overload for string-only transmission.
     * `const char* str` Data to be transmitted, in the form of C-string up to 256 characters long.
 
 
-  * `uint8_t transmit(String& str)` Overload for string-only transmission.
+  * `int16_t transmit(String& str)` Overload for string-only transmission.
     * `String& str` Data to be transmitted, in the form of Arduino String up to 256 characters long.
 
 ***
 
-  * `uint8_t receive(uint8_t* data, size_t len)` Method to receive single packet.
-    * `uint8_t* data` Byte array to save the transmitted data.
+  * `int16_t receive(uint8_t* data, size_t len)` Method to receive single packet. After packet is received (or if the method times out) the LoRa modem is put to standby mode.
+    * `uint8_t* data` Byte array to save the received data.
     * `size_t len` Length of the byte array (i.e. number of bytes to receive). Has to be non-zero for all transmissions with spreading factor set to 6.
 
-  * `uint8_t receive(String& str, size_t len)` Overload for string-only transmission.
-    * `String& str` Byte array to save the transmitted data.
+  * `int16_t receive(String& str, size_t len)` Overload for string-only packets.
+    * `String& str` Arduino String to save the transmitted data.
     * `size_t len` Length of the string. Has to be non-zero for all transmissions with spreading factor set to 6. For all other spreading factor values can be left 0 (default value).
 
 ***
 
-  * `uint8_t scanChannel()` Method to perform channel activity detection (CAD). The LoRa module will scan a channel according to its current settings (carrier frequency and bandwidth) and listen for any LoRa preambles. If no preamble is detected within a timeout period, it can be assumed that no LoRa transmission is currently underway.
+  * `int16_t listen()` Method to start listening on LoRa packets. Unlike  `receive()`, this method does not put the modem into standby mode after receoption and will never time out. Using this method requires interrupts. Modem will stay in this mode until user changes the mode by calling `standby()`, `sleep()`, `scanChannel()` etc.
 
 ***
 
-  * `uint8_t sleep(void)` Method to set the LoRa module to sleep, reducing power consumption.
+  * `void onReceive(void (*func)(void))` Method to set the function that will be called when new packet is received with `listen()` method.
 
 ***
 
-  * `uint8_t standby(void)` Method to set the LoRa module to stand-by. It is not necessary to call this function before transmitting or receiving data, as the module will be woken up by the library automatically.
+  * `int16_t readData(uint8_t* data, size_t len)` Method to read packet data when new packet is received with `listen()` method. This method must be called inside the user function provided in `onReceive()`.
+    * `uint8_t* data` Byte array to save the received data.
+    * `size_t len` Length of the byte array (i.e. number of bytes to receive). Has to be non-zero for all transmissions with spreading factor set to 6.
+
+  * `int16_t readData(String& str, size_t len)` Overload for string-only packets.
+    * `String& str` Arduino String to save the transmitted data.
+    * `size_t len` Length of the string. Has to be non-zero for all transmissions with spreading factor set to 6. For all other spreading factor values can be left 0 (default value).
 
 ***
 
-  * `uint8_t setBandwidth(float bw)` Method to manually set bandwidth.
+  * `int16_t scanChannel()` Method to perform channel activity detection (CAD). The LoRa module will scan a channel according to its current settings (carrier frequency and bandwidth) and listen for any LoRa preambles. If no preamble is detected within a timeout period, it can be assumed that no LoRa transmission is currently underway.
+
+***
+
+  * `int16_t sleep(void)` Method to set the LoRa module to sleep, reducing power consumption.
+
+***
+
+  * `int16_t standby(void)` Method to set the LoRa module to stand-by. It is not necessary to call this function before transmitting or receiving data, as the module will be woken up by the library automatically.
+
+***
+
+  * `int16_t setBandwidth(float bw)` Method to manually set bandwidth.
     * `float bw` Bandwidth to be set (in kHz).
 
 ***
 
-  * `uint8_t setSpreadingFactor(uint8_t sf)` Method to manually set spreading factor.
+  * `int16_t setSpreadingFactor(uint8_t sf)` Method to manually set spreading factor.
     * `uint8_t sf` Spreading factor to be set.
 
 ***
 
-  * `uint8_t setCodingRate(uint8_t cr)` Method to manually set coding rate.
+  * `int16_t setCodingRate(uint8_t cr)` Method to manually set coding rate.
     * `uint8_t cr` Coding rate to be set.
 
 ***
 
-  * `uint8_t LoRa::setFrequency(float freq)` Method to manually set carrier frequency.
+  * `int16_t setFrequency(float freq)` Method to manually set carrier frequency.
     * `float freq` Frequency to be set (in MHz).
 
 ***
 
-  * `uint8_t LoRa::setSyncWord(uint8_t syncWord)` Method to manually set LoRa sync word.
+  * `int16_t setSyncWord(uint8_t syncWord)` Method to manually set LoRa sync word.
     * `uint8_t syncWord` Sync word to be set.
 
 ***
 
-  * `uint8_t LoRa::setOutputPower(int8_t power)` Method to manually set power level during transmission. Allowed values range from 2 to 17 dBm.
+  * `int16_t setOutputPower(int8_t power)` Method to manually set power level during transmission. Allowed values range from 2 to 17 dBm.
     * `int8_t power` Power to be set (in dBm).
