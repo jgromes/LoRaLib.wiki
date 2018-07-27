@@ -28,13 +28,16 @@ See [Error Codes](https://github.com/jgromes/LoRaLib/wiki/Error-Codes) for detai
 
 ***
 
-  * `int16_t begin(float freq, float bw, uint8_t sf, uint8_t cr, uint8_t syncWord, int8_t power)` The initialization method.
+  * `int16_t begin(float freq, float bw, uint8_t sf, uint8_t cr, uint8_t syncWord, int8_t power, uint8_t currentLimit, uint16_t preambleLength, uint8_t gain)` The initialization method.
     * `float freq` Frequency of the carrier wave in MHz. See [Lora modem settings](https://github.com/jgromes/LoRaLib/wiki/LoRa-modem-settings) for details. Default value is 434.0 MHz.
     * `float bw` Bandwidth of the LoRa link in kHz. See [Lora modem settings](https://github.com/jgromes/LoRaLib/wiki/LoRa-modem-settings) for details. Default value is 125.0, other possible values are 500.0, 250.0, 62.5, 41.7`, 31.25, 20.8, 15.6, 10.4 and 7.8. Note that different chips support different bandwidths, see [Supported LoRa modules](https://github.com/jgromes/LoRaLib/wiki/Supported-LoRa-modules) for details.
     * `uint8_t sf` Spreading factor of the LoRa link. See [Lora modem settings](https://github.com/jgromes/LoRaLib/wiki/LoRa-modem-settings) for details. Default value is 9, other possible values are 12, 11, 10, 8, 7 and 6. Note that different chips support different spreading factors, see [Supported LoRa modules](https://github.com/jgromes/LoRaLib/wiki/Supported-LoRa-modules) for details.
     * `uint8_t cr` Denominator of coding rate of the LoRa link. See [Lora modem settings](https://github.com/jgromes/LoRaLib/wiki/LoRa-modem-settings) for details. Default value is 7, other possible values are 8, 6 and 5.
     * `uint8_t syncWord` LoRa sync word. Can be used to distinguish different networks. Default value is 0x12, value 0x34 is used for LoRaWAN networks.
     * `int8_t power` Power output during transmission in dBm. Default value is 17, can be set to any integer in range 2 to 17 dBm.
+    * `uint8_t currentLimit` Trim value for OCP (over current protection) in mA. Default value is 100, can be set to multiplies of 5 in range 45 to 120 mA and to multiples of 10 in range 120 to 240 mA. Set to 0 to disable OCP (not recommended).
+    * `uint16_t preambleLength` Length of LoRa transmission preamble in symbols. The actual preamble length is 4.25 symbols longer than the set number. Default value is 8, can be set to any integer in range 6 to 65535.
+    * `uint8_t gain` Gain of receiver LNA (low-noise amplifier). Default value is 0, can be set to any integer in range 1 to 6 where 1 is the highest gain. Set to 0 to enable automatic gain control (recommended).
 
 ***
 
@@ -119,3 +122,19 @@ See [Error Codes](https://github.com/jgromes/LoRaLib/wiki/Error-Codes) for detai
 
   * `int16_t setOutputPower(int8_t power)` Method to manually set power level during transmission. Allowed values range from 2 to 17 dBm.
     * `int8_t power` Power to be set (in dBm).
+
+***
+
+  * `int16_t setCurrentLimit(uint8_t currentLimit)` Method to manually set current limit for over current protection at transmitter amplifier. Allowde values range from 45 to 120 mA in 5 mA steps and 120 to 240 mA in 10 mA steps.
+    * `uint8_t currentLimit` Current limit to be set (in mA).
+
+***
+
+  * `int16_t setPreambleLength(uint16_t preambleLength)` Method to manually set preamble length. Allowed values range from 6 to 65535.
+    * `uint16_t preambleLength` Preamble length to be set (in symbols).
+
+***
+
+  * `int16_t setGain(uint8_t gain)` Method to manually set receiver amplifier gain. Allowed values range from 0 to 6. Set to 0 to enable autmatic gain control (recommende).
+    * `uint8_t gain` Gain to be set. Value 1 is maximum gain, value 6 is minimum gain.
+
