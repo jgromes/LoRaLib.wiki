@@ -2,7 +2,7 @@ LoRaLib supports FSK transmissions using SX127x chips. When module is initialize
 
 ### Data transmission
 
-After FSK modem was activated using `beginFSK()` method, all data transmissions are routed through the appropriate modem. The following transceiver methods are supported by FSK:
+After FSK modem was activated using `beginFSK()` method, all data transmissions are routed through the appropriate modem. The following transceiver methods are supported by FSK modem:
 * `transmit()`
 * `receive()`
 * `setDio0Action()` and `setDio1Action()`
