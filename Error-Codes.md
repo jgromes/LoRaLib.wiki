@@ -40,3 +40,13 @@ The supplied current limit value is invalid.
 The supplied preamble length is invalid.
 * **-19** = `ERR_INVALID_GAIN`  
 The supplied gain value is invalid.
+* **-20** = `ERR_WRONG_MODEM`  
+User tried to execute modem-exclusive method on a wrong modem. For example, this can happen when you try to change LoRa-only configuration when FSK modem is active.
+* **-21** = `ERR_INVALID_BIT_RATE`  
+The supplied bit rate value is invalid.
+* **-22** = `ERR_INVALID_RX_BANDWIDTH`  
+The supplied receiver bandwidth value is invalid.
+* **-23** = `ERR_INVALID_FREQUENCY_DEVIATION`  
+The supplied frequency deviation value is invalid.
+* **-24** = `ERR_INVALID_SYNC_WORD`  
+The supplied FSK sync word is invalid. The sync word is either longer than 8 bytes or contains null-bytes.
