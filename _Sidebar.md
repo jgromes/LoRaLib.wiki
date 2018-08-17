@@ -6,5 +6,5 @@
 [License](https://github.com/jgromes/LoRaLib/wiki/License)  
 
 # API Reference
-[LoRa Class](https://github.com/jgromes/LoRaLib/wiki/LoRa-Class)  
+[LoRa](https://github.com/jgromes/LoRaLib/wiki/LoRa)  
 [Error Codes](https://github.com/jgromes/LoRaLib/wiki/Error-Codes)  
