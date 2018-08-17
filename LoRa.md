@@ -3,7 +3,7 @@ As of LoRaLib v2.0.0, the `LoRa` class only exists as an alias for the class `Mo
 SX1278 lora = new LoRa;
 SX1278 lora = new Module;
 ```
-This page is called "LoRa Class" merely for convenience sake. Most of the methods described below are implemented in class `SX127x`, which serves as base for all derived classes (`SX1278`, `SX1272` etc.). Some of the methods are also implemented/overridden in the derived classes.
+This page is called "LoRa" merely for convenience sake. Most of the methods described below are implemented in class `SX127x`, which serves as base for all derived classes (`SX1278`, `SX1272` etc.). Some of the methods are also implemented/overridden in the derived classes.
 
 See [Error Codes](https://github.com/jgromes/LoRaLib/wiki/Error-Codes) for details on the values the methods return.
 
