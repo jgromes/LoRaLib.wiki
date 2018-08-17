@@ -7,4 +7,5 @@
 
 # API Reference
 [LoRa](https://github.com/jgromes/LoRaLib/wiki/LoRa)  
+[FSK](https://github.com/jgromes/LoRaLib/wiki/FSK)  
 [Error Codes](https://github.com/jgromes/LoRaLib/wiki/Error-Codes)  
