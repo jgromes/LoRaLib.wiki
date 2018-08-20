@@ -11,6 +11,22 @@ After FSK modem was activated using `beginFSK()` method, all data transmissions 
 
 Please note that the method `scanChannel()` can only detect LoRa transmissions, and is therefore disabled when using FSK modem.
 
+### Direct Mode
+
+FSK modem supports direct data mode (aka "continuous mode" in the datasheet). In this mode, data are not transmitted as packets, but rather any data received as serial bits on DIO1 (data) and DIO2 (clock) will be immediately transmitted using simple FSK. While this mode doesn't offer features like CRC and address filtering that are available in packet mode, it allows direct manipulation of the FSK output. 
+
+**Possible uses**
+* Transmitting FM notes that can be received by any FM radio: https://youtu.be/a0CyXdC6qJg
+* FSK RTTY (radio teletype) transmissions: https://youtu.be/I5VkxEPc2zw
+
+To activate direct mode, use the method `directMode()`. SX127x will enter direct mode and immediately start transmitting on the currently set frequency. To quickly set frequencies (e.g. when transmitting RTTY signals), use the overload `directMode(uint32_t freq)` where `uint32_t freq` is a 24-bit raw frequency. The output frequency will be:
+
+_Frf [Hz] = Fstep * freq [uint32_t]_
+
+where _Frf_ is the output carrier frequency in hertz, _Fstep_ is 61 Hz and _freq_ is the value passed to `directMode()` method. Please note that no range checks are performed setting frequency this way, so it is user's responsibility to make sure the frequency is in range for the particular SX127x chip!
+
+While direct mode is active, SX127x is unable to receive packets. To deactivate direct mode, calle the method `packetMode()`.
+
 ### Configuration
 
 FSK modem has some settings in common with LoRa modem, so the following settings have the same effect on both modems:
