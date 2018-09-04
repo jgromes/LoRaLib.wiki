@@ -19,13 +19,19 @@ FSK modem supports direct data mode (aka "continuous mode" in the datasheet). In
 * Transmitting FM notes that can be received by any FM radio: https://youtu.be/a0CyXdC6qJg
 * FSK RTTY (radio teletype) transmissions: https://youtu.be/I5VkxEPc2zw
 
-To activate direct mode, use the method `directMode()`. SX127x will enter direct mode and immediately start transmitting on the currently set frequency. To quickly set frequencies (e.g. when transmitting RTTY signals), use the overload `directMode(uint32_t freq)` where `uint32_t freq` is a 24-bit raw frequency. The output frequency will be:
+**Direct mode data reception**  
+To start receiving in direct mode, use the method `receiveDirect()`. Any data received by the radio will be ouput to DIO1 (data) and DIO2. It is up to the user to manage the data stream and the clock.
+
+**Direct mode data tranmission**  
+To start transmitting in direct mode, use the method `tranmsmitDirect()`. SX127x will enter direct mode and immediately start transmitting on the currently set frequency. To quickly set frequencies (e.g. when transmitting RTTY signals), use the overload `tranmsmitDirect(uint32_t freq)` where `uint32_t freq` is a 24-bit raw frequency. The output frequency will be:
 
 _Frf [Hz] = Fstep * freq [uint32_t]_
 
-where _Frf_ is the output carrier frequency in hertz, _Fstep_ is 61 Hz and _freq_ is the value passed to `directMode()` method. Please note that no range checks are performed setting frequency this way, so it is user's responsibility to make sure the frequency is in range for the particular SX127x chip!
+where _Frf_ is the output carrier frequency in hertz, _Fstep_ is 61 Hz and _freq_ is the value passed to `directMode()` method. Please note that no range checks are performed when setting frequency this way, so it is the user's responsibility to make sure the frequency is in range for the particular SX127x chip!
 
-While direct mode is active, SX127x is unable to receive packets. To deactivate direct mode, calle the method `packetMode()`.
+After calling `tranmsmitDirect()`, SX127x's transmitter will be activated immediately. This can jam other devices in the same frequency band. **It is the user's responsibility to disable the transmitter when it is not needed!** You can use methods like `standby()` or `sleep()`.
+
+While direct mode is active, SX127x is unable to receive packets. To deactivate direct mode, call the method `packetMode()`.
 
 ### Configuration
 
