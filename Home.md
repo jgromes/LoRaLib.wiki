@@ -5,8 +5,8 @@
 <img src="https://github.com/jgromes/LoRenz/blob/master/doc/LoRenz_shield.png" alt="LoRenz shield" height="60%" width="60%">
 
 This library enables easy long range communaction with various LoRa modules. It was designed to be used with LoRenz Rev.B shields. However, they are not required and the library can be used with any LoRa module, as long as it is based on one of the currently supported chips:
-* SX1272 or SX1273 (implemented, untested)
-* SX1276, SX1277, SX1278 or SX1279 (implemented and tested)
+* SX1272 or SX1273
+* SX1276, SX1277, SX1278 or SX1279
 
 **Tested on the following platfroms**
 * Arduino Uno and Mega (should work on all Arduino AVR boards)
