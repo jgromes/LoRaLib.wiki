@@ -12,4 +12,4 @@ The purpose if this page is to show the basic usage of the library API.
    * runtime configuration changes
    * FSK modem
 
-*Currently supported modules are the SX127x series (SX1272/73/76/77/78/79) and RFM9x series (RFM95/96/97). Multiple LoRa objects can be created, as long as the platform provides enough RAM and the pins (SPI slave select, DIO0, DIO1) do not conflict.
+*Currently supported modules are the SX127x series (SX1272/73/76/77/78/79) and RFM9x series (RFM95/96/97/98). Multiple LoRa objects can be created, as long as the platform provides enough RAM and the pins (SPI slave select, DIO0, DIO1) do not conflict.
