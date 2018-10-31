@@ -22,7 +22,7 @@ See [Error Codes](https://github.com/jgromes/LoRaLib/wiki/Error-Codes) for detai
 
 ***
   * `LoRa(int cs, int int0, int int1)` The default constructor.
-    * `int cs` Chip Select pin of the SPI bus. On LoRenz Rev.B shield, this corresponds to the position selected on NSS header. Can be set to any Arduino digital pin. Default value is 7.
+    * `int cs` Chip Select pin of the SPI bus. On LoRenz Rev.B shield, this corresponds to the position selected on NSS header. Can be set to any Arduino digital pin. Default value is 4 on ESP32 boards and 10 on any other board.
     * `int dio0` Digital I/O pin DIO0 of the LoRa module. Used to fetch status of the LoRa module (TxDone and RxTimeout). Can be set to any Arduino digital pin. Default value is 2.
     * `int dio1` Digital I/O pin DIO1 of the LoRa module. Used to fetch status of the LoRa module (TxDone and RxTimeout). Can be set to any Arduino digital pin. Default value is 3.
 
