@@ -9,15 +9,6 @@ See [Error Codes](https://github.com/jgromes/LoRaLib/wiki/Error-Codes) for detai
 
 ***
 
-### Public member variables
-
-***
-  * `float dataRate` Measured data rate of the latest received packet in bits per second.
-  * `int8_t lastPacketRSSI` Received Signal Strength Indicator (RSSI) of the latest received packet in dBm.
-  * `float lastPacketSNR` Signal-to-Noise Ratio (SNR) of the latest received packet in dBm.
-
-***
-
 ### Public member functions
 
 ***
@@ -138,3 +129,16 @@ See [Error Codes](https://github.com/jgromes/LoRaLib/wiki/Error-Codes) for detai
   * `int16_t setGain(uint8_t gain)` Method to manually set receiver amplifier gain. Allowed values range from 0 to 6. Set to 0 to enable autmatic gain control (recommende).
     * `uint8_t gain` Gain to be set. Value 1 is maximum gain, value 6 is minimum gain.
 
+***
+
+  * `float getDataRate()` Measured data rate of the latest received packet in bits per second.
+
+***
+
+  * `int8_t getRSSI()` Received Signal Strength Indicator (RSSI) of the latest received packet in dBm.
+
+***
+
+  * `float getSNR()` Signal-to-Noise Ratio (SNR) of the latest received packet in dB.
+
+***
