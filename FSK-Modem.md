@@ -45,6 +45,7 @@ Because of the nature of FSK modulation, FSK modem settings are very different f
 * `setBitRate()`
 * `setFrequencyDeviation()`
 * `setRxBandwidth()`
+* `setDataShaping()`
 * `setSyncWord()` - this method differs from LoRa `setSyncWord()` in that it accepts array of up to 8 bytes as a sync word. LoRa modem only has a single-byte sync word.
 * `setNodeAddress()`
 * `setBroadcastAddress()`
