@@ -6,13 +6,14 @@ This page describes methods exclusive to the FSK modem. This is not a complete l
 
 ***
 
-  * `int16_t beginFSK(float freq, float br, float freqDev, float rxBw, int8_t power, uint8_t currentLimit)` The FSK modem initialization method.
+  * `int16_t beginFSK(float freq, float br, float freqDev, float rxBw, int8_t power, uint8_t currentLimit, falot sh)` The FSK modem initialization method.
     * `float freq` Frequency of the carrier wave in MHz. See [Lora modem settings](https://github.com/jgromes/LoRaLib/wiki/LoRa-modem-settings) for details. Default value is 434.0 MHz for SX1276/77/78/79 and 915.0 MHz for SX1272/73.
     * `float br` Bit rate of the FSK transmission in kbps (kilobits per second). Default value is 48.0, possible values are in range 1.2 to 300.0 kbps.
     * `float freqDev` Frequency deviation of the FSK transmission in kHz. Default value is 50.0 kHz, possible values are in range 0.6 to 200.0 kHz. Please note that the allowed range changes based on bit rate setting, so that the following condition is always met: `FreqDev + BitRate/2 <= 250 kHz`.
     * `float rxBw` Receiver bandwidth in kHz. Default value is 125.0 kHz, other possible values are 2.6, 3.1, 3.9, 5.2, 6.3, 7.8, 10.4, 12.5, 15.6, 20.8, 25.0, 31.3, 41.7, 50.0, 62.5, 83.3, 100.0, 166.7, 200.0 and 250.0 kHz.
     * `int8_t power` Power output during transmission in dBm. Default value is 17, can be set to any integer in range 2 to 17 dBm.
     * `uint8_t currentLimit` Trim value for OCP (over current protection) in mA. Default value is 100, can be set to multiplies of 5 in range 45 to 120 mA and to multiples of 10 in range 120 to 240 mA. Set to 0 to disable OCP (not recommended).
+    * `float sh` Gaussian shaping bandwidth-time product that will be used for data shaping. Default value is 0.3, other possible values are 0.5 or 1.0. Set to 0.0 to disable data shaping.
 
 ***
 
@@ -28,6 +29,11 @@ This page describes methods exclusive to the FSK modem. This is not a complete l
 
  * `int16_t setRxBandwidth(float rxBw)` Method to manually set receiver bandwidth.
     * `float rxBw` Receiver bandwidth to be set (in kHz).
+
+***
+
+ * `int16_t setDataShaping(float sh)` Method to manually set data shaping.
+    * `float sh` Gaussian shaping bandwidth-time product that will be used for data shaping. Allowed values are 0.3, 0.5 or 1.0. Set to 0.0 to disable data shaping.
 
 ***
 
