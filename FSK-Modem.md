@@ -40,6 +40,7 @@ FSK modem has some settings in common with LoRa modem, so the following settings
 * `setOutputPower()`
 * `setCurrentLimit()`
 * `getFrequencyError()`
+* `setCRC()`
 
 Because of the nature of FSK modulation, FSK modem settings are very different from LoRa settings. The following FSK-only parameters are currently exposed to the user:
 * `setBitRate()`
