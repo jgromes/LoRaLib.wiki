@@ -1,6 +1,6 @@
 The purpose if this page is to show the basic usage of the library API.
 
-1. First of all, you need to have SX127x or RFM9x module wired correctly to your Arduino. This includes connecting the SPI bus, as well as at least the DIO0 pin. It is also highly recommended to connect DIO1 pin, since this provides access to some additional features (e.g. channel activity detection).
+1. First of all, you need to have SX127x or RFM9x module wired correctly to your Arduino. This includes connecting the SPI bus, as well as DIO0 and DIO1 pins.
 
 2. After everything is wired together, you have to provide the pin configuration to the library. This is done in the library object contructor, for example `SX1278 lora = new LoRa(7, 2, 3);` will create LoRa object for SX1278 module with SPI slave select pin connected to Arduino digital pin 7, DIO0 connected to Arduino D2 and DIO1 to Arduino D3. If you have a different LoRa module supported by LoRaLib, just change the type, e.g. `SX1272 lora2 = new LoRa(7, 4, 5);`*
 
