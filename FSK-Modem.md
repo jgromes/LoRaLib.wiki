@@ -1,4 +1,4 @@
-LoRaLib supports FSK transmissions using SX127x chips. When module is initialized using the `begin()` method, LoRa modem is activated. In contrast, to activate FSK modem, method `beginFSK()` must be used. The two modems can't be used at the same time, so whenever user calls `beginFSK()`, the LoRa modem is deactivated and FSK modem is activated. Similarly, calling `begin()` method will deactivate FSK modem and activate LoRa modem. This allows user to switch between modems at runtime.
+LoRaLib supports FSK transmissions using all SX127x/RFM9x chips. When module is initialized using the `begin()` method, LoRa modem is activated. In contrast, to activate FSK modem, method `beginFSK()` must be used. The two modems can't be used at the same time, so whenever user calls `beginFSK()`, the LoRa modem is deactivated and FSK modem is activated. Similarly, calling `begin()` method will deactivate FSK modem and activate LoRa modem. This allows user to switch between modems at runtime.
 
 ### Data transmission
 
